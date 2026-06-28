@@ -1,161 +1,877 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
- 
-    <!-- Bootstrap CSS -->
-    <!-- <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl"
-      crossorigin="anonymous"
-    /> -->
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Code-Xerox | Pair Programming with Zero Latency</title>
 
-    <!-- Socket.io -->
-    <script src="https://cdn.socket.io/3.1.3/socket.io.min.js"
-        integrity="sha384-cPwlPLvBTa3sKAgddT6krw0cJat7egBga3DJepJyrLl4Q9/5WLra3rrnMcyTyOnh"
-        crossorigin="anonymous"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-    <!-- Codemirror CDN -->
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.63.3/codemirror.min.css" integrity="sha512-6sALqOPMrNSc+1p5xOhPwGIzs6kIlST+9oGWlI4Wwcbj1saaX9J3uzO3Vub016dmHV7hM+bMi/rfXLiF5DNIZg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Socket.io -->
+  <script src="https://cdn.socket.io/4.3.1/socket.io.min.js"
+    integrity="sha384-MiG/GVdBxcmNgNGOSA6bJ+TqHXx4GvPmiyXxJ8ksNJEkQ0TLEPIxhXcEj7I/qCq"
+    crossorigin="anonymous"></script>
 
+  <!-- CodeMirror -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.63.3/codemirror.min.css"
+    integrity="sha512-6sALqOPMrNSc+1p5xOhPwGIzs6kIlST+9oGWlI4Wwcbj1saaX9J3uzO3Vub016dmHV7hM+bMi/rfXLiF5DNIZg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.63.3/codemirror.min.js"
+    integrity="sha512-XMlgZzPyVXf1I/wbGnofk1Hfdx+zAWyZjh6c21yGo/k1zNC4Ve6xcQnTDTCHrjFGsOrVicJsBURLYktVEu/8vQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.63.3/theme/cobalt.min.css"
+    integrity="sha512-dAYwzcmdv0GvCo9UJmVP430Mc9kmvpdDVk/pHNG90qTZR6tpHQlR9BsVdK9ZGpnNtQNVl+j7UQppCwOPN0TTNQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.63.3/mode/clike/clike.min.js"
+    integrity="sha512-GAled7oA9WlRkBaUQlUEgxm37hf43V2KEMaEiWlvBO/ueP2BLvBLKN5tIJu4VZOTwo6Z4XvrojYngoN9dJw2ug=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.63.3/codemirror.min.js" integrity="sha512-XMlgZzPyVXf1I/wbGnofk1Hfdx+zAWyZjh6c21yGo/k1zNC4Ve6xcQnTDTCHrjFGsOrVicJsBURLYktVEu/8vQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.63.3/theme/cobalt.min.css" integrity="sha512-dAYwzcmdv0GvCo9UJmVP430Mc9kmvpdDVk/pHNG90qTZR6tpHQlR9BsVdK9ZGpnNtQNVl+j7UQppCwOPN0TTNQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- PeerJS -->
+  <script src="https://unpkg.com/peerjs@1.3.1/dist/peerjs.min.js"></script>
 
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.63.3/mode/clike/clike.min.js" integrity="sha512-GAled7oA9WlRkBaUQlUEgxm37hf43V2KEMaEiWlvBO/ueP2BLvBLKN5tIJu4VZOTwo6Z4XvrojYngoN9dJw2ug==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
-    <!-- peerjs -->
-    <script src="https://unpkg.com/peerjs@1.3.1/dist/peerjs.min.js"></script>
+  <link rel="stylesheet" href="/public/CSS/style.css"/>
+  <link rel="icon" href="/public/IMG/favicon.ico"/>
 
-    <!-- font Awesome Icons.. -->
-    <script src="https://kit.fontawesome.com/c939d0e917.js"></script>
+  <!-- Tailwind Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-background":             "#dae2fd",
+            "surface-container-highest": "#2d3449",
+            "surface-container-high":    "#222a3d",
+            "surface-container-low":     "#131b2e",
+            "secondary-fixed-dim":       "#4edea3",
+            "error":                     "#ffb4ab",
+            "outline":                   "#8c909f",
+            "surface-dim":               "#0b1326",
+            "on-secondary-container":    "#00311f",
+            "on-error-container":        "#ffdad6",
+            "on-primary":                "#002e6a",
+            "secondary-container":       "#00a572",
+            "on-secondary":              "#003824",
+            "surface-tint":              "#adc6ff",
+            "on-error":                  "#690005",
+            "on-surface-variant":        "#c2c6d6",
+            "primary":                   "#adc6ff",
+            "surface":                   "#0b1326",
+            "surface-variant":           "#2d3449",
+            "inverse-primary":           "#005ac2",
+            "surface-container":         "#171f33",
+            "surface-bright":            "#31394d",
+            "tertiary-container":        "#ff516a",
+            "on-secondary-fixed":        "#002113",
+            "error-container":           "#93000a",
+            "on-primary-fixed":          "#001a42",
+            "tertiary":                  "#ffb2b7",
+            "on-tertiary":               "#67001b",
+            "on-tertiary-container":     "#5b0017",
+            "primary-fixed":             "#d8e2ff",
+            "inverse-surface":           "#dae2fd",
+            "secondary-fixed":           "#6ffbbe",
+            "primary-container":         "#4d8eff",
+            "secondary":                 "#4edea3",
+            "on-primary-container":      "#00285d",
+            "on-surface":                "#dae2fd",
+            "outline-variant":           "#424754",
+            "background":                "#0b1326",
+            "surface-container-lowest":  "#060e20",
+            "primary-fixed-dim":         "#adc6ff"
+          },
+          borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+          spacing: { sm:"8px", md:"16px", gutter:"16px", xs:"4px", lg:"24px", "2xl":"48px", xl:"32px" },
+          fontFamily: {
+            "headline-lg": ["Inter"], "headline-md": ["Inter"],
+            "label-caps": ["JetBrains Mono"], "code-sm": ["JetBrains Mono"],
+            "body-md": ["Inter"], "body-lg": ["Inter"]
+          },
+          fontSize: {
+            "headline-lg": ["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],
+            "headline-md": ["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],
+            "label-caps":  ["11px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"600"}],
+            "code-sm":     ["13px",{"lineHeight":"18px","fontWeight":"450"}],
+            "body-md":     ["14px",{"lineHeight":"20px","fontWeight":"400"}],
+            "body-lg":     ["16px",{"lineHeight":"24px","fontWeight":"400"}]
+          }
+        }
+      }
+    }
+  </script>
 
-    <!-- Google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=PT+Serif&family=Roboto+Mono:wght@300&family=Rubik&display=swap" rel="stylesheet">
+  <style>
+    /* ── Base ── */
+    body { background-color:#0b1326; color:#dae2fd; overflow-x:hidden; }
+    .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
 
-    <!-- CSS sheet -->
-    <link rel="stylesheet" href="public/CSS/style.css" />
-    <link rel="icon" href="public/IMG/favicon.ico" />
-    <title>Code Xerox</title>
-  </head>
+    /* ── Glass cards ── */
+    .glass-card {
+      background: rgba(23,31,51,0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .glass-card:hover { border-color:rgba(173,198,255,.28); box-shadow:0 0 22px rgba(173,198,255,.06); }
+    .glass-panel { backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.10); }
+    .glow-primary { box-shadow:0 0 30px -8px rgba(173,198,255,.35); }
+    .glow-primary:hover { box-shadow:0 0 40px -6px rgba(173,198,255,.55); }
+    .text-gradient { background:linear-gradient(90deg,#adc6ff,#4edea3); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
 
-  <body>
+    /* ── Wave bg (landing) ── */
+    .wave-bg { position:fixed; inset:0; z-index:-1; opacity:.4; pointer-events:none; }
 
-    <!-- register page -->
+    /* ── CodeMirror overrides ── */
+    .CodeMirror { height:100% !important; font-family:'JetBrains Mono',monospace; font-size:13px; line-height:1.6; background:#060e20; color:#dae2fd; border:none; }
+    .CodeMirror-gutters { background:#0b1326; border-right:1px solid #2d3449; }
+    .CodeMirror-linenumber { color:#424754; font-size:11px; }
+    .CodeMirror-cursor { border-left-color:#adc6ff; }
+    .CodeMirror-scroll { padding-bottom:0 !important; }
 
-     <div class="register-page" id="registerPage" >
+    /* ── Scrollbars ── */
+    ::-webkit-scrollbar { width:4px; height:4px; }
+    ::-webkit-scrollbar-track { background:transparent; }
+    ::-webkit-scrollbar-thumb { background:#2d3449; border-radius:2px; }
+    ::-webkit-scrollbar-thumb:hover { background:#424754; }
 
-        <div class="glass-container" id="glass">
-          
-          <div class="register-flex-1">
-             <h1>Code Xerox</h1>
-          </div>
-           <div >
-               <input type="text" class="form-control" id="handle" placeholder="Your Nickname" />
-            </div>
-            <button type="button" id="register">Register</button>
-        </div>
+    /* ── Editor cursor blink ── */
+    .fake-cursor { width:2px; height:1.1rem; position:absolute; animation:blink 1s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
+    /* ── Syntax colours ── */
+    .syn-kw  { color:#adc6ff; } .syn-str { color:#4edea3; }
+    .syn-cm  { color:#8c909f; } .syn-fn  { color:#ffb2b7; }
+    .syn-num { color:#4edea3; }
+
+    /* ── Page visibility helpers ── */
+    #landingPage, #lobbyPage, #editor-block { display:none; }
+
+    /* ── video mirror ── */
+    video { transform:rotateY(180deg); -webkit-transform:rotateY(180deg); }
+
+    /* ── Mobile chat toggle: hidden on desktop, shown via style.css on mobile ── */
+    #chatToggle { display:none; }
+
+    /* ── Dynamic classes (.list-group-item, .message, #video-grid video,
+          .background__red) are defined in /public/CSS/style.css ── */
+  </style>
+</head>
+<body class="font-body-md text-body-md antialiased">
+
+<!-- ═══════════════════════════════════
+     LANDING PAGE
+═══════════════════════════════════ -->
+<div id="landingPage">
+
+  <!-- Wave background -->
+  <div class="wave-bg">
+    <svg class="w-full h-full" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,160L48,176C96,192,192,224,288,213C384,203,480,149,576,144C672,139,768,181,864,187C960,192,1056,160,1152,144C1248,128,1344,128,1392,128L1440,128L1440,320L0,320Z" fill="#171f33" fill-opacity="0.5"/>
+      <path d="M0,224L48,213C96,203,192,181,288,187C384,192,480,224,576,213C672,203,768,149,864,149C960,149,1056,203,1152,219C1248,235,1344,213,1392,203L1440,192L1440,320L0,320Z" fill="#4d8eff" fill-opacity="0.05"/>
+    </svg>
+  </div>
+
+  <!-- Nav -->
+  <header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant">
+    <div class="flex items-center gap-xl">
+      <span class="font-headline-md text-headline-md font-bold text-on-surface">Code-Xerox</span>
+      <nav class="hidden md:flex gap-lg items-center">
+        <a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Project</a>
+        <a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Deploy</a>
+        <a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Insights</a>
+      </nav>
     </div>
-
-    <!-- Editor page -->
-    <div id="editor-block" style="display: none;">
-
-      <!-- logo text -->
-       <div class="editor-flex-1">
-             <h1>Code Xerox</h1>
-          </div>
-
-          <!-- user-card -->
-           <div class="card">
-               <ul class="list-group list-group-flush" id="editors">
-               </ul>
-         </div> 
-
-         <div class="editor-chat">
-        
-        <!-- text ediotr -->
-          <div id="editor">
-            <textarea id="textarea" class="form-control"  rows="3"></textarea>
-
-          </div> 
-           <div class="main__right">
-          <div class="main__chat_window">
-              <div class="messages">
-
-              </div>
-          </div>
-          <div class="main__message_container">
-            <input id="chat_message" type="text" autocomplete="off" placeholder="Type message here...">
-            <div id="send" class="send__button">
-              <i class="fab fa-telegram-plane" aria-hidden="true"></i>
-            </div>
-          </div>
-      </div>
-
-      </div>
-          
-      
-      <div class="main">  
-      <div class="main__left">
-        <div class="videos__group">
-          <div id="video-grid">
-
-          </div>
-        </div>
-        <div class="options">
-          <div class="options__left">
-            <div id="stopVideo" class="options__button">
-              <i class="fa fa-video-camera"></i>
-            </div>
-            <div id="muteButton" class="options__button">
-              <i class="fa fa-microphone"></i>
-            </div>
-            <div class="options__right">
-              <div id="inviteButton" class="options__button">
-                <i class="fas fa-copy"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-     
-     </div>
-            <!-- <script>
-              var Codeeditor = CodeMirror.fromTextArea(document.getElementById("textarea"), {
-              styleActiveLine: true,
-              lineNumbers: true,
-              matchBrackets: true
-          }); -->
-            <!-- </script> -->
-      </div>
-        
-
+    <div class="flex items-center gap-md">
+      <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all p-2 rounded-full hover:bg-surface-container-high">settings</button>
+      <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all p-2 rounded-full hover:bg-surface-container-high">notifications</button>
+      <button id="landingDeployBtn" class="bg-primary text-on-primary px-lg py-sm rounded-lg font-bold hover:scale-95 active:opacity-80 transition-all">Deploy</button>
     </div>
-    <!-- Optional JavaScript; choose one of the two! -->
+  </header>
 
-    <!-- Option 1: Bootstrap Bundle with Popper -->
-    <!-- <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-b5kHyXgcpbZJO/tY9Ul7kGkf1S0CWuKcCD38l8YkeH8z8QjE0GmW1gYU5S9FOnJ0"
-      crossorigin="anonymous"
-    ></script> -->
+  <!-- Hero -->
+  <main class="pt-32 pb-2xl px-lg max-w-[1280px] mx-auto">
+    <section class="flex flex-col items-center text-center mb-2xl relative z-10">
+      <div class="inline-flex items-center gap-sm px-md py-xs rounded-full border border-secondary-container/30 bg-secondary-container/10 mb-lg">
+        <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+        <span class="font-label-caps text-label-caps text-secondary-fixed-dim">V2.0 NOW IN PUBLIC BETA</span>
+      </div>
+      <h1 class="font-headline-lg text-headline-lg md:text-[58px] md:leading-[66px] mb-md max-w-[860px] tracking-tight">
+        Pair programming with <span class="text-gradient">zero latency</span>, anywhere.
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-[580px] mb-xl">
+        The ultimate collaboration environment for technical teams. Shared cursors, integrated video, and instant deployment.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-md">
+        <button id="heroCollaborate" class="bg-primary text-on-primary px-2xl py-md rounded-lg font-headline-md font-bold glow-primary hover:scale-[0.98] transition-all">
+          Collaborate in Real-Time
+        </button>
+        <button id="heroDemo" class="bg-surface-container-high text-on-surface px-2xl py-md rounded-lg font-headline-md font-semibold border border-outline-variant hover:bg-surface-container-highest transition-all">
+          View Demo
+        </button>
+      </div>
+    </section>
 
-    <script src="public/JS/client.js"></script>
-    <script src="public/JS/fastdiff.js"></script>
+    <!-- Hero editor mockup -->
+    <section class="mb-2xl relative z-10">
+      <div class="glass-panel rounded-xl overflow-hidden shadow-2xl">
+        <!-- Chrome bar -->
+        <div class="bg-surface-container-low px-md py-sm border-b border-outline-variant flex justify-between items-center">
+          <div class="flex items-center gap-md">
+            <div class="flex gap-xs">
+              <div class="w-3 h-3 rounded-full bg-error/40"></div>
+              <div class="w-3 h-3 rounded-full bg-tertiary/40"></div>
+              <div class="w-3 h-3 rounded-full bg-secondary/40"></div>
+            </div>
+            <div class="flex items-center gap-xs px-md py-1 bg-surface-container-highest rounded-md border border-outline-variant/30">
+              <span class="material-symbols-outlined text-[16px]">folder_open</span>
+              <span class="font-code-sm text-code-sm opacity-80">server/index.ts</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-lg">
+            <div class="flex -space-x-2">
+              <div class="w-8 h-8 rounded-full border-2 border-surface bg-primary-container flex items-center justify-center text-xs font-bold text-on-primary">A</div>
+              <div class="w-8 h-8 rounded-full border-2 border-surface bg-secondary-container flex items-center justify-center text-xs font-bold text-on-secondary">J</div>
+              <div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-xs font-bold">+2</div>
+            </div>
+            <div class="px-md py-1 rounded bg-secondary/20 border border-secondary/40 flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[14px] text-secondary">wifi</span>
+              <span class="font-label-caps text-label-caps text-secondary">LIVE SYNC</span>
+            </div>
+          </div>
+        </div>
+        <!-- Editor body -->
+        <div class="grid grid-cols-12 h-[360px] md:h-[440px]">
+          <!-- Sidebar icons -->
+          <div class="col-span-1 bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center py-md gap-lg text-on-surface-variant">
+            <span class="material-symbols-outlined hover:text-primary cursor-pointer text-xl">folder</span>
+            <span class="material-symbols-outlined text-primary text-xl">search</span>
+            <span class="material-symbols-outlined hover:text-primary cursor-pointer text-xl">account_tree</span>
+            <span class="material-symbols-outlined hover:text-primary cursor-pointer text-xl">bug_report</span>
+            <span class="material-symbols-outlined hover:text-primary cursor-pointer text-xl">extension</span>
+          </div>
+          <!-- Code area -->
+          <div class="col-span-8 p-lg font-code-sm text-code-sm bg-surface-container-lowest/50 flex flex-col gap-[6px] overflow-hidden select-none">
+            <div class="flex gap-lg"><span class="opacity-30 w-4 text-right">1</span><span><span class="syn-kw">import</span> { Server } <span class="syn-kw">from</span> <span class="syn-str">'@code-xerox/core'</span>;</span></div>
+            <div class="flex gap-lg"><span class="opacity-30 w-4 text-right">2</span><span class="syn-cm">// Initialize real-time synchronization engine</span></div>
+            <div class="flex gap-lg"><span class="opacity-30 w-4 text-right">3</span><span><span class="syn-kw">const</span> app = <span class="syn-kw">new</span> <span class="syn-fn">Server</span>({</span></div>
+            <div class="flex gap-lg bg-primary/10 border-l-2 border-primary -ml-lg pl-lg py-[2px] relative">
+              <span class="opacity-30 w-4 text-right">4</span>
+              <span>&nbsp;&nbsp;port: <span class="syn-num">3000</span>,</span>
+              <div class="absolute right-md top-0 px-2 py-[2px] bg-primary text-on-primary text-[10px] rounded font-bold">ALEX EDITING</div>
+            </div>
+            <div class="flex gap-lg"><span class="opacity-30 w-4 text-right">5</span><span>&nbsp;&nbsp;latency: <span class="syn-str">'sub-5ms'</span>,</span></div>
+            <div class="flex gap-lg"><span class="opacity-30 w-4 text-right">6</span><span>});</span></div>
+            <div class="flex gap-lg"><span class="opacity-30 w-4 text-right">7</span><span>&nbsp;</span></div>
+            <div class="flex gap-lg"><span class="opacity-30 w-4 text-right">8</span><span>app.<span class="syn-fn">connect</span>((user) =&gt; {</span></div>
+            <div class="flex gap-lg relative"><span class="opacity-30 w-4 text-right">9</span><span>&nbsp;&nbsp;console.<span class="syn-fn">log</span>(<span class="syn-str">`User ${"{"}user.id{"}"} joined.`</span>);</span>
+              <div class="absolute left-[220px] top-0 flex flex-col items-start">
+                <div class="px-2 py-[2px] bg-secondary-fixed-dim text-on-secondary text-[10px] rounded font-bold">JORDAN</div>
+                <div class="w-[2px] h-5 bg-secondary-fixed-dim animate-pulse"></div>
+              </div>
+            </div>
+            <div class="flex gap-lg"><span class="opacity-30 w-4 text-right">10</span><span>});</span></div>
+          </div>
+          <!-- Voice panel -->
+          <div class="col-span-3 border-l border-outline-variant bg-surface-container-low p-md flex flex-col gap-md">
+            <div class="text-on-surface-variant font-label-caps text-label-caps">VOICE CHANNELS</div>
+            <div class="flex items-center justify-between p-sm rounded-lg bg-surface-container-highest border border-outline-variant/30">
+              <div class="flex items-center gap-sm">
+                <div class="w-6 h-6 rounded-full bg-primary-container ring-2 ring-primary/30"></div>
+                <span class="font-body-md">Alex</span>
+              </div>
+              <span class="material-symbols-outlined text-secondary text-sm">graphic_eq</span>
+            </div>
+            <div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-high transition-colors">
+              <div class="flex items-center gap-sm">
+                <div class="w-6 h-6 rounded-full bg-secondary-container"></div>
+                <span class="font-body-md">Jordan</span>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant text-sm">mic_off</span>
+            </div>
+            <div class="mt-auto pt-md border-t border-outline-variant">
+              <div class="glass-panel p-md rounded-lg mb-md">
+                <span class="font-label-caps text-[10px] text-primary block mb-xs">ROOM ID</span>
+                <div class="flex items-center justify-between font-code-sm text-code-sm">
+                  <code class="text-on-surface">XRX-772-LQP</code>
+                  <span class="material-symbols-outlined text-sm cursor-pointer hover:text-primary">content_copy</span>
+                </div>
+              </div>
+              <button class="w-full bg-error-container text-on-error-container py-sm rounded-lg font-bold hover:opacity-90 transition-all flex items-center justify-center gap-sm text-sm">
+                <span class="material-symbols-outlined text-[16px]">call_end</span> Leave Room
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-     
+    <!-- Features -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-2xl relative z-10">
+      <div class="glass-card p-xl rounded-xl group hover:border-primary/50 transition-all duration-300">
+        <div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center mb-xl border border-primary/20 group-hover:bg-primary/20 transition-all">
+          <span class="material-symbols-outlined text-primary">videocam</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-sm">Crystal Clear Communication</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-lg">Spatial audio and low-latency HD video integrated directly into the workspace. No more context switching to Zoom.</p>
+        <div class="h-28 rounded-lg bg-surface-container-highest overflow-hidden relative border border-outline-variant/30 flex items-center justify-center gap-md opacity-50 group-hover:opacity-100 transition-opacity">
+          <div class="w-16 h-20 bg-surface-container rounded-md border border-outline-variant animate-pulse"></div>
+          <div class="w-16 h-20 bg-surface-container rounded-md border border-outline-variant animate-pulse" style="animation-delay:.8s"></div>
+          <div class="w-16 h-20 bg-surface-container rounded-md border border-outline-variant animate-pulse" style="animation-delay:1.6s"></div>
+        </div>
+      </div>
+      <div class="glass-card p-xl rounded-xl group hover:border-secondary/50 transition-all duration-300">
+        <div class="w-12 h-12 rounded-lg bg-secondary-container/20 flex items-center justify-center mb-xl border border-secondary/20 group-hover:bg-secondary/20 transition-all">
+          <span class="material-symbols-outlined text-secondary">sync_alt</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-sm">Hyper-fast Sync Engine</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Powered by CRDTs, our sync engine handles thousands of operations per second with guaranteed eventual consistency.</p>
+      </div>
+      <div class="glass-card p-xl rounded-xl group hover:border-tertiary/50 transition-all duration-300">
+        <div class="w-12 h-12 rounded-lg bg-tertiary-container/20 flex items-center justify-center mb-xl border border-tertiary/20 group-hover:bg-tertiary/20 transition-all">
+          <span class="material-symbols-outlined text-tertiary">key</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-sm">Secure Room Isolation</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-lg">Private ephemeral rooms with end-to-end encryption. Generate a unique ID, share, and collaborate instantly.</p>
+        <div class="flex items-center gap-sm">
+          <div class="px-md py-sm bg-surface-container-highest rounded border border-outline-variant font-code-sm text-code-sm text-tertiary">room_auth_token: *******</div>
+          <button class="material-symbols-outlined p-2 bg-tertiary/10 text-tertiary rounded-lg border border-tertiary/20 hover:bg-tertiary/20 transition-all">refresh</button>
+        </div>
+      </div>
+    </section>
 
-    <!-- Option 2: Separate Popper and Bootstrap JS -->
-    <!--
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.6.0/dist/umd/popper.min.js" integrity="sha384-KsvD1yqQ1/1+IA7gi3P0tyJcT3vR+NdBTt13hSJ2lnve8agRGXTTyNaBYmCR/Nwi" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js" integrity="sha384-nsg8ua9HAw1y0W1btsyWgBklPnCUAFLuTMS2G72MMONqmOymq585AcH49TLBQObG" crossorigin="anonymous"></script>
-    -->
-  </body>
+    <!-- CTA -->
+    <section class="relative rounded-2xl overflow-hidden py-2xl px-lg text-center border border-outline-variant mb-2xl">
+      <h2 class="font-headline-lg text-headline-lg mb-md">Ready to code together?</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-md mx-auto">Join over 50,000+ engineers building the future of software, one line at a time.</p>
+      <div class="flex flex-col sm:flex-row gap-md justify-center">
+        <button id="ctaGetStarted" class="bg-primary text-on-primary px-2xl py-md rounded-lg font-headline-md font-bold glow-primary hover:scale-[0.98] transition-all">Get Started Free</button>
+        <button class="bg-white/5 backdrop-blur-sm text-on-surface px-2xl py-md rounded-lg font-headline-md font-semibold border border-white/10 hover:bg-white/10 transition-all">Talk to Sales</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant py-xl px-lg">
+    <div class="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-center gap-lg">
+      <div>
+        <span class="font-headline-md font-bold text-on-surface">Code-Xerox</span>
+        <p class="font-body-md text-on-surface-variant text-sm mt-xs">© 2024 Xerox Collaborative Systems Inc.</p>
+      </div>
+      <div class="flex gap-xl text-on-surface-variant font-label-caps text-label-caps">
+        <a class="hover:text-primary transition-colors" href="#">Privacy</a>
+        <a class="hover:text-primary transition-colors" href="#">Terms</a>
+        <a class="hover:text-primary transition-colors" href="#">Security</a>
+        <a class="hover:text-primary transition-colors" href="#">Status</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- /landingPage -->
+
+<!-- ═══════════════════════════════════
+     LOBBY PAGE
+═══════════════════════════════════ -->
+<div id="lobbyPage" class="dark">
+
+  <!-- Wave bg -->
+  <div class="wave-bg">
+    <svg class="w-full h-full" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,160L48,176C96,192,192,224,288,213C384,203,480,149,576,144C672,139,768,181,864,187C960,192,1056,160,1152,144C1248,128,1344,128,1392,128L1440,128L1440,320L0,320Z" fill="#171f33" fill-opacity="0.5"/>
+      <path d="M0,224L48,213C96,203,192,181,288,187C384,192,480,224,576,213C672,203,768,149,864,149C960,149,1056,203,1152,219C1248,235,1344,213,1392,203L1440,192L1440,320L0,320Z" fill="#4d8eff" fill-opacity="0.05"/>
+    </svg>
+  </div>
+
+  <!-- Top nav -->
+  <header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-16 bg-surface-dim border-b border-outline-variant">
+    <div class="flex items-center gap-md">
+      <span class="font-headline-md text-headline-md font-bold text-on-surface">Code-Xerox</span>
+      <nav class="hidden md:flex gap-lg ml-xl">
+        <a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Project</a>
+        <a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Deploy</a>
+        <a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Insights</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-md">
+      <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all scale-95">search</button>
+      <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all scale-95">notifications</button>
+      <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all scale-95">settings</button>
+      <div id="lobbyAvatar" class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-xs font-bold text-on-primary border border-outline-variant cursor-pointer" onclick="toggleProfileDrawer()">U</div>
+      <button class="hidden md:block bg-primary text-on-primary font-bold py-xs px-md rounded-lg scale-95 active:opacity-80 transition-all">Deploy</button>
+    </div>
+  </header>
+
+  <!-- Left sidebar -->
+  <aside class="fixed left-0 top-16 h-[calc(100vh-64px)] z-40 flex-col bg-surface-container-low border-r border-outline-variant w-[280px] hidden md:flex">
+    <div class="p-md border-b border-outline-variant flex items-center gap-sm">
+      <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary">account_tree</span>
+      </div>
+      <div>
+        <p class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">code-xerox-main</p>
+        <p class="text-[10px] text-secondary">Active: 4 users</p>
+      </div>
+    </div>
+    <nav class="flex-1 py-md overflow-y-auto">
+      <div class="flex items-center px-md py-sm gap-md bg-surface-container-highest text-primary border-l-2 border-primary cursor-pointer">
+        <span class="material-symbols-outlined">folder_open</span>
+        <span class="font-code-sm text-code-sm">Explorer</span>
+      </div>
+      <div class="flex items-center px-md py-sm gap-md text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer">
+        <span class="material-symbols-outlined">search</span><span class="font-code-sm text-code-sm">Search</span>
+      </div>
+      <div class="flex items-center px-md py-sm gap-md text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer">
+        <span class="material-symbols-outlined">account_tree</span><span class="font-code-sm text-code-sm">Git</span>
+      </div>
+      <div class="flex items-center px-md py-sm gap-md text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer">
+        <span class="material-symbols-outlined">bug_report</span><span class="font-code-sm text-code-sm">Debug</span>
+      </div>
+      <div class="flex items-center px-md py-sm gap-md text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer">
+        <span class="material-symbols-outlined">extension</span><span class="font-code-sm text-code-sm">Extensions</span>
+      </div>
+    </nav>
+    <div class="p-md border-t border-outline-variant">
+      <button class="w-full bg-surface-container-highest text-on-surface py-sm rounded-lg font-bold flex items-center justify-center gap-xs hover:bg-primary/20 transition-all">
+        <span class="material-symbols-outlined text-sm">add</span> New File
+      </button>
+    </div>
+    <div class="border-t border-outline-variant flex">
+      <div class="flex-1 flex flex-col items-center py-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+        <span class="material-symbols-outlined text-xl">terminal</span>
+        <span class="font-label-caps text-[9px]">TERMINAL</span>
+      </div>
+      <div class="flex-1 flex flex-col items-center py-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+        <span class="material-symbols-outlined text-xl">list_alt</span>
+        <span class="font-label-caps text-[9px]">OUTPUT</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main lobby content -->
+  <main class="pt-24 pb-lg px-md md:pl-[304px] md:pr-[336px] min-h-screen">
+    <div class="max-w-4xl mx-auto space-y-xl">
+
+      <!-- Header -->
+      <header class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface">System Lobby</h1>
+          <p class="text-on-surface-variant mt-xs">Welcome back, Senior Engineer. Select a workspace or initialize a new node.</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="flex h-2 w-2 rounded-full bg-secondary animate-pulse"></span>
+          <span class="font-code-sm text-code-sm text-secondary">Global Latency: 14ms</span>
+        </div>
+      </header>
+
+      <!-- Action cards -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <!-- Create New Room -->
+        <div class="glass-card rounded-xl p-xl flex flex-col gap-lg group">
+          <div class="flex justify-between items-start">
+            <div class="w-12 h-12 rounded-lg bg-primary-container/20 border border-primary/20 flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110">
+              <span class="material-symbols-outlined text-3xl">add_circle</span>
+            </div>
+            <span class="font-label-caps text-label-caps text-secondary bg-secondary/10 px-sm py-xs rounded">QUICK ACTION</span>
+          </div>
+          <div>
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Create New Room</h2>
+            <p class="text-on-surface-variant">Initialize a private collaborative workspace with custom permissions and environment variables.</p>
+          </div>
+          <div class="space-y-md">
+            <input id="handle" type="text" autocomplete="off"
+              class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg px-md py-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all font-body-md placeholder:text-outline"
+              placeholder="Project name (e.g. Apollo-X)"/>
+            <button id="register"
+              class="w-full bg-primary text-on-primary font-bold py-md rounded-lg glow-primary transition-all active:scale-95 flex items-center justify-center gap-sm hover:scale-[0.98]">
+              <span class="material-symbols-outlined">rocket_launch</span> Initialize Workspace
+            </button>
+          </div>
+        </div>
+
+        <!-- Join via ID -->
+        <div class="glass-card rounded-xl p-xl flex flex-col gap-lg group">
+          <div class="flex justify-between items-start">
+            <div class="w-12 h-12 rounded-lg bg-secondary-container/20 border border-secondary/20 flex items-center justify-center text-secondary transition-transform duration-300 group-hover:scale-110">
+              <span class="material-symbols-outlined text-3xl">vpn_key</span>
+            </div>
+            <span class="font-label-caps text-label-caps text-primary bg-primary/10 px-sm py-xs rounded">REMOTE ACCESS</span>
+          </div>
+          <div>
+            <h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Join via ID</h2>
+            <p class="text-on-surface-variant">Access an existing live session by entering the unique 12-digit project identifier.</p>
+          </div>
+          <div class="space-y-md">
+            <input id="joinSessionId" type="text" autocomplete="off"
+              class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg px-md py-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all font-code-sm tracking-widest placeholder:text-outline placeholder:tracking-normal"
+              placeholder="Enter session ID (e.g. 882-944-X02)"/>
+            <button id="joinSessionBtn"
+              class="w-full border border-primary text-primary hover:bg-primary/5 font-bold py-md rounded-lg transition-all active:scale-95 flex items-center justify-center gap-sm">
+              <span class="material-symbols-outlined">login</span> Connect to Node
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Rooms + Stats -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+        <!-- Recent Rooms -->
+        <div class="lg:col-span-2 glass-card rounded-xl overflow-hidden flex flex-col">
+          <div class="px-xl py-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low/50">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Recent Rooms</h3>
+            <button class="text-primary hover:underline font-label-caps text-label-caps">VIEW ALL ARCHIVES</button>
+          </div>
+          <div class="p-md space-y-sm">
+            <div class="flex items-center gap-md p-md rounded-lg hover:bg-surface-container-high/50 transition-colors cursor-pointer border border-transparent hover:border-outline-variant group">
+              <div class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">javascript</span></div>
+              <div class="flex-1"><h4 class="font-bold text-on-surface">Xerox-Kernel-Alpha</h4><p class="text-xs text-on-surface-variant">Last active: 2 hours ago • 12 files changed</p></div>
+              <div class="flex -space-x-2">
+                <div class="w-6 h-6 rounded-full bg-primary-container border border-background flex items-center justify-center text-[8px] font-bold text-on-primary">A</div>
+                <div class="w-6 h-6 rounded-full bg-secondary-container border border-background flex items-center justify-center text-[8px] font-bold text-on-secondary">J</div>
+                <div class="w-6 h-6 rounded-full bg-surface-container-highest border border-background flex items-center justify-center text-[8px] font-bold">+3</div>
+              </div>
+              <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+            </div>
+            <div class="flex items-center gap-md p-md rounded-lg hover:bg-surface-container-high/50 transition-colors cursor-pointer border border-transparent hover:border-outline-variant group">
+              <div class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">css</span></div>
+              <div class="flex-1"><h4 class="font-bold text-on-surface">Design-System-v2</h4><p class="text-xs text-on-surface-variant">Last active: 14 hours ago • No changes</p></div>
+              <div class="w-6 h-6 rounded-full bg-tertiary-container/50 border border-background flex items-center justify-center text-[8px] font-bold">M</div>
+              <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+            </div>
+            <div class="flex items-center gap-md p-md rounded-lg hover:bg-surface-container-high/50 transition-colors cursor-pointer border border-transparent hover:border-outline-variant group">
+              <div class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">terminal</span></div>
+              <div class="flex-1"><h4 class="font-bold text-on-surface">CLI-Tools-Main</h4><p class="text-xs text-on-surface-variant">Last active: 3 days ago • Archived</p></div>
+              <span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peers + Resources -->
+        <div class="space-y-lg">
+          <div class="glass-card rounded-xl p-lg space-y-md">
+            <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-secondary">groups</span><h3 class="font-bold text-on-surface">Active Peers</h3></div>
+            <div class="flex items-center justify-between p-sm bg-surface-container-low rounded-lg border border-outline-variant/30">
+              <div class="flex items-center gap-sm">
+                <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-xs font-bold text-on-primary ring-2 ring-secondary">R</div>
+                <span class="text-xs font-code-sm">root_user</span>
+              </div>
+              <span class="font-label-caps text-[10px] text-secondary">EDITING</span>
+            </div>
+            <div class="flex items-center justify-between p-sm bg-surface-container-low rounded-lg border border-outline-variant/30 opacity-70">
+              <div class="flex items-center gap-sm">
+                <div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-xs font-bold ring-2 ring-primary">D</div>
+                <span class="text-xs font-code-sm">dev_alpha</span>
+              </div>
+              <span class="font-label-caps text-[10px] text-primary">IDLE</span>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-lg">
+            <div class="flex items-center gap-sm mb-md"><span class="material-symbols-outlined text-primary">data_usage</span><h3 class="font-bold text-on-surface">Resource Allocation</h3></div>
+            <div class="space-y-md">
+              <div class="space-y-xs">
+                <div class="flex justify-between font-label-caps text-label-caps"><span>CPU USAGE</span><span>42%</span></div>
+                <div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary w-[42%]"></div></div>
+              </div>
+              <div class="space-y-xs">
+                <div class="flex justify-between font-label-caps text-label-caps"><span>MEMORY (RAM)</span><span>2.4 GB</span></div>
+                <div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-secondary w-[68%]"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Profile / Session drawer -->
+  <aside id="profile-drawer"
+    class="fixed right-0 top-16 h-[calc(100vh-64px)] z-30 flex flex-col p-md bg-surface-container/90 backdrop-blur-xl w-[300px] rounded-l-xl border-l border-outline-variant/20 shadow-2xl transition-transform duration-300 ease-in-out translate-x-full">
+    <div class="flex items-center justify-between mb-lg">
+      <h3 class="text-on-surface font-bold">Session Preferences</h3>
+      <button class="material-symbols-outlined text-on-surface-variant hover:text-error" onclick="toggleProfileDrawer()">close</button>
+    </div>
+    <div class="space-y-md">
+      <div class="p-md rounded-lg bg-white/5 hover:bg-white/10 transition-all cursor-pointer">
+        <p class="font-label-caps text-label-caps text-secondary-fixed-dim font-bold">THEME</p>
+        <div class="flex justify-between items-center mt-xs"><span class="text-on-surface-variant text-sm">Deep Space (OLED)</span><span class="material-symbols-outlined text-sm">palette</span></div>
+      </div>
+      <div class="p-md rounded-lg bg-white/5 hover:bg-white/10 transition-all cursor-pointer">
+        <p class="font-label-caps text-label-caps text-on-surface-variant">NETWORK NODE</p>
+        <div class="flex justify-between items-center mt-xs"><span class="text-on-surface-variant text-sm">US-East (Virginia)</span><span class="material-symbols-outlined text-sm">language</span></div>
+      </div>
+      <hr class="border-outline-variant/20 my-md"/>
+      <button id="signOutBtn" class="w-full py-md flex items-center justify-between text-on-surface-variant hover:text-error transition-colors">
+        <span class="font-bold">Sign Out</span>
+        <span class="material-symbols-outlined">logout</span>
+      </button>
+    </div>
+  </aside>
+</div><!-- /lobbyPage -->
+
+<!-- ═══════════════════════════════════
+     EDITOR PAGE
+═══════════════════════════════════ -->
+<div id="editor-block" class="dark h-screen flex flex-col overflow-hidden bg-background">
+
+  <!-- Top nav -->
+  <header class="flex-shrink-0 flex justify-between items-center px-lg h-16 bg-surface-dim border-b border-outline-variant z-50">
+    <div class="flex items-center gap-md">
+      <span class="font-headline-md text-headline-md font-bold text-on-surface">Code-Xerox</span>
+      <div class="h-6 w-px bg-outline-variant mx-sm"></div>
+      <div class="flex items-center gap-sm">
+        <span class="font-code-sm text-code-sm text-on-surface-variant">Room:</span>
+        <span id="editorRoomName" class="font-code-sm text-code-sm font-bold text-primary">code-xerox-main</span>
+      </div>
+    </div>
+    <!-- Peer avatars -->
+    <div class="flex items-center gap-lg">
+      <div class="flex -space-x-2" id="editorPeerAvatars">
+        <div class="w-8 h-8 rounded-full border-2 border-surface-dim bg-primary-container flex items-center justify-center text-xs font-bold text-on-primary ring-2 ring-primary">Y</div>
+      </div>
+      <!-- User pills bar (scrollable) -->
+      <ul id="editors" class="flex flex-row items-center gap-sm overflow-x-auto max-w-[200px] list-none p-0 m-0"></ul>
+      <div class="flex items-center gap-md">
+        <button class="flex items-center gap-xs px-md py-sm bg-surface-container-high hover:bg-surface-container-highest rounded-lg transition-all text-on-surface-variant">
+          <span class="material-symbols-outlined text-md">settings</span>
+        </button>
+        <button id="inviteButton" class="px-lg py-sm bg-error-container text-on-error-container hover:opacity-90 rounded-lg font-bold transition-all text-sm active:opacity-80 flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[16px]">copy_all</span> Copy Invite
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Body: sidebar + editor + chat -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- File explorer -->
+    <aside class="flex-shrink-0 w-[240px] bg-surface-container-low border-r border-outline-variant flex flex-col hidden md:flex">
+      <div class="p-md flex items-center justify-between border-b border-outline-variant/30">
+        <div>
+          <span class="font-label-caps text-label-caps text-on-surface-variant">EXPLORER</span>
+          <span id="expProjectName" class="font-code-sm text-code-sm text-primary font-bold block">code-xerox-main</span>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">create_new_folder</span>
+      </div>
+      <div class="flex-1 overflow-y-auto py-sm">
+        <div class="flex flex-col">
+          <div class="flex items-center gap-sm px-md py-1 hover:bg-surface-container-high cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">keyboard_arrow_down</span>
+            <span class="material-symbols-outlined text-sm text-primary">folder_open</span>
+            <span class="font-code-sm text-code-sm">src</span>
+          </div>
+          <div class="pl-lg flex flex-col">
+            <div class="flex items-center gap-sm px-md py-1 bg-surface-container-highest text-primary border-l-2 border-primary cursor-pointer">
+              <span class="material-symbols-outlined text-sm">javascript</span>
+              <span class="font-code-sm text-code-sm">App.tsx</span>
+            </div>
+            <div class="flex items-center gap-sm px-md py-1 hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface-variant">
+              <span class="material-symbols-outlined text-sm text-secondary">javascript</span>
+              <span class="font-code-sm text-code-sm">editor.tsx</span>
+            </div>
+            <div class="flex items-center gap-sm px-md py-1 hover:bg-surface-container-high cursor-pointer transition-colors text-on-surface-variant">
+              <span class="material-symbols-outlined text-sm text-tertiary">css</span>
+              <span class="font-code-sm text-code-sm">global.css</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm px-md py-1 hover:bg-surface-container-high cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">keyboard_arrow_right</span>
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">folder</span>
+            <span class="font-code-sm text-code-sm text-on-surface-variant">components</span>
+          </div>
+          <div class="flex items-center gap-sm px-md py-1 hover:bg-surface-container-high cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">description</span>
+            <span class="font-code-sm text-code-sm text-on-surface-variant">package.json</span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-auto border-t border-outline-variant/30 flex justify-around p-sm">
+        <span class="material-symbols-outlined p-sm hover:bg-surface-container-high rounded transition-colors text-on-surface-variant cursor-pointer">account_tree</span>
+        <span class="material-symbols-outlined p-sm hover:bg-surface-container-high rounded transition-colors text-on-surface-variant cursor-pointer">bug_report</span>
+        <span class="material-symbols-outlined p-sm hover:bg-surface-container-high rounded transition-colors text-on-surface-variant cursor-pointer">extension</span>
+        <span class="material-symbols-outlined p-sm hover:bg-surface-container-high rounded transition-colors text-on-surface-variant cursor-pointer">terminal</span>
+      </div>
+    </aside>
+
+    <!-- Code editor pane -->
+    <section id="editor" class="flex-1 bg-background flex flex-col relative overflow-hidden min-w-0">
+      <!-- Tabs -->
+      <div class="flex-shrink-0 h-10 bg-surface-container-lowest border-b border-outline-variant/20 flex">
+        <div class="px-md flex items-center gap-sm bg-surface text-primary border-t-2 border-primary border-r border-outline-variant/20 cursor-pointer">
+          <span class="material-symbols-outlined text-xs">javascript</span>
+          <span class="font-code-sm text-code-sm">App.tsx</span>
+          <span class="material-symbols-outlined text-xs hover:bg-surface-container-highest rounded">close</span>
+        </div>
+        <div class="px-md flex items-center gap-sm text-on-surface-variant border-r border-outline-variant/20 hover:bg-surface-container-low cursor-pointer transition-colors">
+          <span class="material-symbols-outlined text-xs text-secondary">javascript</span>
+          <span class="font-code-sm text-code-sm">editor.tsx</span>
+        </div>
+      </div>
+      <!-- CodeMirror textarea — must NOT be display:none or CodeMirror can't measure it -->
+      <div class="flex-1 overflow-hidden relative">
+        <textarea id="textarea" style="position:absolute;opacity:0;width:0;height:0;pointer-events:none;"></textarea>
+      </div>
+      <!-- Status bar -->
+      <div class="flex-shrink-0 h-6 bg-primary px-md flex items-center justify-between text-[11px] font-medium text-on-primary select-none">
+        <div class="flex gap-md items-center">
+          <div class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">share</span><span>Live Session</span></div>
+          <span>main*</span>
+        </div>
+        <div class="flex gap-md items-center">
+          <span>UTF-8</span><span>TypeScript JSX</span>
+          <div class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">check_circle</span><span>Prettier</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: video + chat -->
+    <aside class="flex-shrink-0 w-[300px] bg-surface-container-low border-l border-outline-variant flex flex-col" id="chatPanel">
+      <!-- Video grid -->
+      <div id="video-grid" class="p-md grid grid-cols-2 gap-sm border-b border-outline-variant/30 min-h-[120px] overflow-x-auto"></div>
+      <!-- Media controls inside video strip -->
+      <div class="flex items-center justify-center gap-sm px-md py-sm bg-surface-container border-b border-outline-variant/30">
+        <div id="stopVideo" class="w-9 h-9 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center cursor-pointer hover:bg-primary hover:border-primary transition-all text-on-surface-variant hover:text-on-primary" title="Toggle video">
+          <span class="material-symbols-outlined text-[18px]">videocam</span>
+        </div>
+        <div id="muteButton" class="w-9 h-9 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center cursor-pointer hover:bg-primary hover:border-primary transition-all text-on-surface-variant hover:text-on-primary" title="Toggle mic">
+          <span class="material-symbols-outlined text-[18px]">mic</span>
+        </div>
+        <div id="copyInvite" class="w-9 h-9 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center cursor-pointer hover:bg-primary hover:border-primary transition-all text-on-surface-variant hover:text-on-primary" title="Copy invite">
+          <span class="material-symbols-outlined text-[18px]">content_copy</span>
+        </div>
+      </div>
+      <!-- Chat header -->
+      <div class="flex-shrink-0 p-md border-b border-outline-variant/20 flex items-center justify-between">
+        <span class="font-label-caps text-label-caps text-on-surface-variant">CHAT</span>
+        <span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer hover:text-primary">more_horiz</span>
+      </div>
+      <!-- Messages -->
+      <div class="main__chat_window flex-1 overflow-y-auto p-md">
+        <div class="messages flex flex-col gap-[10px]"></div>
+      </div>
+      <!-- Input -->
+      <div class="main__message_container flex-shrink-0 flex items-center gap-sm p-md border-t border-outline-variant/30 bg-surface-container">
+        <input id="chat_message" type="text" autocomplete="off" placeholder="Type a message..."
+          class="flex-1 min-w-0 h-9 px-md bg-surface-container-lowest border border-outline-variant rounded-full text-on-surface text-sm outline-none focus:border-primary transition-colors placeholder:text-outline"/>
+        <div id="send" class="w-9 h-9 rounded-full bg-primary flex items-center justify-center cursor-pointer hover:opacity-90 transition-all active:scale-90 flex-shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-on-primary">send</span>
+        </div>
+      </div>
+    </aside>
+  </div><!-- /flex body -->
+
+  <!-- Mobile chat toggle -->
+  <button id="chatToggle" aria-label="Toggle chat">
+    <span class="material-symbols-outlined">chat</span>
+  </button>
+
+  <!-- Floating AI button -->
+  <div class="fixed bottom-lg right-[316px] z-50 hidden md:block">
+    <button class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-110 active:scale-95 transition-all glow-primary">
+      <span class="material-symbols-outlined">auto_awesome</span>
+    </button>
+  </div>
+</div><!-- /editor-block -->
+
+<!-- ═══════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════ -->
+<script src="/public/JS/fastdiff.js"></script>
+<script src="/public/JS/client.js"></script>
+
+<script>
+(function () {
+  const roomId = window.location.pathname.split('/')[1];
+  // A UUID is 36 chars; anything >8 chars is treated as a room segment
+  const isRoom = roomId && roomId.length > 8;
+
+  // ── Page routing ──
+  if (isRoom) {
+    // Room URL → show the lobby so the user can enter their nickname
+    document.getElementById('lobbyPage').style.display = 'block';
+  } else {
+    // Root (/) → show landing page
+    document.getElementById('landingPage').style.display = 'block';
+  }
+
+  // ── Helper: generate / navigate to a new room ──
+  function goToRoom() {
+    fetch('/api/new-room')
+      .then(r => r.json())
+      .then(d => { window.location.href = '/' + d.id; })
+      .catch(() => {
+        // Offline fallback: generate UUID client-side
+        const id = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+        });
+        window.location.href = '/' + id;
+      });
+  }
+
+  // ── Landing page buttons — only exist on the landing page ──
+  // Guard every getElementById so a crash on one page doesn't break the other
+  document.getElementById('heroCollaborate')?.addEventListener('click', goToRoom);
+  document.getElementById('ctaGetStarted')?.addEventListener('click', goToRoom);
+  document.getElementById('landingDeployBtn')?.addEventListener('click', goToRoom);
+
+  // ── Profile / session drawer (lobby page) ──
+  window.toggleProfileDrawer = function () {
+    const d = document.getElementById('profile-drawer');
+    if (d) d.classList.toggle('translate-x-full');
+  };
+  document.addEventListener('click', (e) => {
+    const d  = document.getElementById('profile-drawer');
+    const av = document.getElementById('lobbyAvatar');
+    if (d && av && !d.contains(e.target) && !av.contains(e.target) && !d.classList.contains('translate-x-full')) {
+      d.classList.add('translate-x-full');
+    }
+  });
+
+  // ── Lobby: avatar initial reflects nickname input ──
+  document.getElementById('handle')?.addEventListener('input', (e) => {
+    const av = document.getElementById('lobbyAvatar');
+    if (av) av.textContent = e.target.value ? e.target.value[0].toUpperCase() : 'U';
+  });
+
+  // ── Lobby: Join via existing session ID ──
+  const joinBtn = document.getElementById('joinSessionBtn');
+  if (joinBtn) {
+    joinBtn.addEventListener('click', () => {
+      const val = (document.getElementById('joinSessionId')?.value || '').trim();
+      if (!val) return;
+      window.location.href = val.startsWith('http') ? val : window.location.origin + '/' + val;
+    });
+    document.getElementById('joinSessionId')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') joinBtn.click();
+    });
+  }
+
+  // ── Sign out ──
+  document.getElementById('signOutBtn')?.addEventListener('click', () => {
+    sessionStorage.clear();
+    window.location.href = '/';
+  });
+
+  // ── copyInvite button in the editor right panel ──
+  document.getElementById('copyInvite')?.addEventListener('click', () => {
+    prompt('Share this link to invite others to your room', window.location.href);
+  });
+
+  // ── Wave parallax (landing only) ──
+  document.addEventListener('mousemove', (e) => {
+    document.querySelectorAll('.wave-bg').forEach(wb => {
+      const mx = (e.clientX - window.innerWidth  / 2) / 60;
+      const my = (e.clientY - window.innerHeight / 2) / 60;
+      wb.style.transform = `translate(${mx}px, ${my}px)`;
+    });
+  });
+})();
+</script>
+</body>
 </html>
-

@@ -15,6 +15,11 @@ const peerServer = ExpressPeerServer(httpServer, {
 
 app.use("/peerjs", peerServer);
 
+// API: generate a new room ID (used by the landing page CTA)
+app.get('/api/new-room', (req, res) => {
+    res.json({ id: uuidv4() });
+});
+
 // const pubClient = createClient({
 //     host: process.env.REDIS_ENDPOINT || 'localhost',
 //     port: process.env.REDIS_PORT || 6379
@@ -38,21 +43,23 @@ const publicDirectoryPath = path.join(__dirname,'../public')
 //Setup static directory to serve
 app.use('/public', express.static(publicDirectoryPath))
 
+// Root: serve the landing/lobby SPA (no redirect)
+app.get('/', (req, res) => {
+    const fileDirectory = path.join(__dirname,'../');
+    res.sendFile('index.html', { root: fileDirectory }, (err) => {
+        if (err) { console.error(err); res.status(500).end(); }
+    });
+});
 
+// Any room URL: serve the SPA shell
 app.get('/:id', (req, res) => {
     const fileDirectory = path.join(__dirname,'../');
     res.sendFile('index.html', { root: fileDirectory }, (err) => {
         if (err) {
             console.error(err);
-            throw (err);
+            res.status(500).end();
         }
-        res.end();
     });
-});
-
-app.get('/', (req, res) => {
-    let host = process.env.HOST_NAME || '_';
-    res.redirect(307, '/' + uuidv4() + '?host=' + host);
 });
 
 
@@ -80,23 +87,26 @@ io.on("connection", socket => {
         socket.to(room).emit('register', { id: socket.id, name: data.handle });
     });
 
-     socket.on("join-room", (roomId, userId, userName) => {
-        console.log(roomId,userId, userName);
-        socket.join(roomId);
-        socket.broadcast.to(roomId).emit("user-connected", userId);
-    });
-    
-    socket.on("message", (data) => {
-    io.to(data.id).emit("createMessage", data.message, data.name);
-    // console.log(message);
+    socket.on("join-room", (roomId, userId) => {
+        // Socket is already in the room from the 'register' event.
+        // Just notify the other peers in the room about the new video peer id.
+        socket.to(roomId).emit("user-connected", userId);
     });
 
-    socket.on('disconnect', function (data) {
-        socket.broadcast.emit('user_left', { id: socket.id });
+    socket.on("message", (data) => {
+        io.to(data.id).emit("createMessage", data.message, data.name);
+    });
+
+    socket.on('disconnect', () => {
+        // Notify every room this socket was in
+        socket.rooms.forEach(room => {
+            socket.to(room).emit('user_left', { id: socket.id });
+        });
     });
 });
 
 
-httpServer.listen(process.env.PORT || 3000  , () =>{
-    console.log('Server is up on port '+ 3000);
+const PORT = process.env.PORT || 3000;
+httpServer.listen(PORT, () =>{
+    console.log('Server is up on port ' + PORT);
 });
